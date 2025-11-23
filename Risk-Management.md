@@ -1,0 +1,19 @@
+# Risk Management Plan
+
+## Overview
+This document outlines the identified risks associated with the PetPal system, their potential impact, likelihood, and proposed mitigation strategies. The plan is designed to ensure the stability, security, and usability of the ecosystem for Pet Owners, Service Providers, Vendors, and Admins.
+
+## Risk Assessment Table
+
+| Sort | Name | Description / Impact | Owner | Prob (%) | Impact (L, M, H) | Risk Code | Mitigation Plan / Contingency Plan | Status (to be checked periodically) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Pet Injury / Safety | A pet gets injured or lost while in the care of a Service Provider, leading to legal liability and loss of trust. | Ops Manager | 10% | High | R-OPS-001 | **Mitigation:** Mandatory "Sitter University" training; ID Verification required for all providers. <br>**Contingency:** $25k Insurance Guarantee per booking covering vet bills. | Active |
+| 2 | Data Breach (PII) | Leak of user home addresses or pet medical records could violate privacy laws and endanger users. | CTO | 5% | High | R-SEC-001 | **Mitigation:** AES-256 Encryption for DB; HIPAA-compliant S3 buckets for medical files . <br>**Contingency:** Immediate breach notification protocol and password reset enforcement. | Active |
+| 3 | Payment Fraud | Stolen credit cards used to book high-value services or buy products, resulting in chargebacks. | Fin. Officer | 15% | Medium | R-FIN-001 | **Mitigation:** Stripe Radar integration; 3D Secure (2FA) for transactions > $100. <br>**Contingency:** Freeze account immediately and refund the legitimate cardholder. | Active |
+| 4 | AI False Positive | AI incorrectly matches a "Lost" pet with a wrong "Found" photo, causing user distress or false hope. | Lead Dev | 20% | Medium | R-TEC-001 | **Mitigation:** Display "Confidence Score" % to users (e.g., "85% Match"). <br>**Contingency:** Manual Admin review queue for disputed matches. | Active |
+| 5 | Provider No-Show | Sitter does not arrive for a scheduled booking (Abandonment), leaving the pet alone. | Ops Manager | 8% | Medium | R-OPS-002 | **Mitigation:** GPS "On My Way" button required 1 hour prior to start time. <br>**Contingency:** "Emergency Sitter" network available on-demand to fill the gap. | Active |
+| 6 | Location Stalking | Malicious users using "Nearby Pets" feature to track specific owners or homes. | CTO | 5% | High | R-SEC-002 | **Mitigation:** Location Fuzzing (display random point within 500m radius, never exact home address). <br>**Contingency:** "Block User" feature instantly hides coordinates from the stalker. | Active |
+| 7 | Telehealth Liability | Vet gives incorrect advice via Video Call leading to pet health complications. | Legal Team | 5% | High | R-LEG-001 | **Mitigation:** Terms of Service disclaimer (Advice ≠ Diagnosis). Vets must upload valid license. <br>**Contingency:** Legal defense fund and immediate suspension of the Vet's account. | Active |
+| 8 | Marketplace Disputes | Vendor sends wrong item or item arrives damaged, causing buyer frustration. | Support Lead | 12% | Low | R-OPS-003 | **Mitigation:** Escrow payment held until "Delivered" scan is confirmed. <br>**Contingency:** Auto-refund if Vendor does not reply to dispute in 48h. | Active |
+| 9 | SOS Failure | Panic button fails to trigger due to server downtime during an emergency. | DevOps | 1% | High | R-TEC-002 | **Mitigation:** Multi-region AWS redundancy; 99.9% SLA monitoring. <br>**Contingency:** Fallback to local SMS (Twilio) if API endpoint is unreachable. | Active |
+| 10 | Review Bombing | Competitors or angry users posting fake 1-star reviews to damage a Provider's reputation. | Admin | 10% | Low | R-REP-001 | **Mitigation:** Reviews allowed only after a "Completed" verified booking . <br>**Contingency:** AI moderation tool to flag spam patterns for Admin deletion. | Active |
