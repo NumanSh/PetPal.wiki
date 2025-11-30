@@ -14,5 +14,5 @@
     * Search results < 200ms.
     * Chat latency < 100ms.
     * AI Matching < 5 seconds.
-* **Scalability:** Architecture must support 100k+ concurrent users.
+* **Scalability:** Architecture must support 1k+ concurrent users.
 * **Reliability:** 99.9% Uptime SLA for Safety/SOS features.
